@@ -9,158 +9,150 @@
 <body>
   <canvas id="gl-canvas"></canvas>
 
-  <!-- 顶部品牌与角色选择栏 -->
+  <!-- 顶部栏 -->
   <header id="top-bar" class="ui-chrome">
     <div class="brand">
       <span class="brand-dot"></span>
       <span class="brand-name">SILK &amp; SHADE</span>
     </div>
 
-    <div id="model-pill" class="model-pill">
-      <!-- 动态渲染内置素体 + 本地导入二游模型 -->
-    </div>
+    <div id="model-pill" class="model-pill"></div>
 
     <div class="top-right-actions">
+      <button id="btn-import-top" class="icon-btn accent-ring" title="导入 .glb / .vrm 模型">＋</button>
       <button id="btn-disguise" class="icon-btn" title="老板键伪装">👁️</button>
     </div>
   </header>
 
-  <!-- 左侧竖向导航栏 -->
-  <nav id="side-rail" class="ui-chrome">
-    <button class="rail-btn active" data-tab="stockings" title="丝袜">🧦<span>丝袜</span></button>
-    <button class="rail-btn" data-tab="interact" title="互动">✋<span>互动</span></button>
-    <button class="rail-btn" data-tab="lighting" title="光照">☀️<span>光照</span></button>
-    <button class="rail-btn" data-tab="env" title="环境">✨<span>环境</span></button>
-  </nav>
-
-  <!-- 左侧浮动玻璃控制面板 -->
-  <aside id="control-panel" class="ui-chrome">
-    <div class="panel-header">
-      <span id="panel-title">丝袜 · 经典黑丝</span>
-      <button id="btn-collapse-panel" class="mini-btn">—</button>
-    </div>
-
-    <!-- Tab 1: 丝袜 -->
-    <section id="tab-stockings" class="tab-content active">
-      <div class="preset-grid" id="preset-grid"></div>
-
-      <div class="slider-group">
-        <div class="slider-row">
-          <label>光泽</label>
-          <input type="range" id="sl-gloss" min="0" max="100" value="48" />
-          <span id="val-gloss">48%</span>
-        </div>
-        <div class="slider-row">
-          <label>透肉</label>
-          <input type="range" id="sl-sheer" min="5" max="95" value="42" />
-          <span id="val-sheer">42%</span>
-        </div>
-        <div class="slider-row">
-          <label>袜长</label>
-          <input type="range" id="sl-height" min="10" max="100" value="88" />
-          <span id="val-height">88%</span>
-        </div>
-      </div>
-
-      <div class="panel-actions">
-        <button id="btn-repair-tear" class="pill-btn">✨ 修复破洞</button>
-        <button id="btn-import-model" class="pill-btn accent">+ 导入 .glb/.vrm</button>
-      </div>
-    </section>
-
-    <!-- Tab 2: 互动（拉扯 / 撕裂 / 褪袜 / 摇晃物理） -->
-    <section id="tab-interact" class="tab-content">
-      <div class="mode-grid" id="mode-grid">
-        <button class="mode-btn active" data-mode="orbit">🔄 旋转视角</button>
-        <button class="mode-btn" data-mode="pull">🤏 拉扯回弹</button>
-        <button class="mode-btn" data-mode="tear">⚡ 划屏撕裂</button>
-        <button class="mode-btn" data-mode="slide">⬇️ 向下褪袜</button>
-        <button class="mode-btn" data-mode="poke">💫 戳一戳物理</button>
-      </div>
-
-      <div class="slider-group">
-        <div class="slider-row">
-          <label>柔软度</label>
-          <input type="range" id="sl-stiffness" min="15" max="120" value="48" />
-          <span id="val-stiffness">48</span>
-        </div>
-        <div class="slider-row">
-          <label>阻尼</label>
-          <input type="range" id="sl-damping" min="10" max="90" value="28" />
-          <span id="val-damping">28</span>
-        </div>
-        <div class="slider-row">
-          <label>破洞大小</label>
-          <input type="range" id="sl-tear-size" min="8" max="48" value="20" />
-          <span id="val-tear-size">20</span>
-        </div>
-      </div>
-
-      <p class="hint-text">提示：在「拉扯回弹」模式下用力拽超阈值会自动嘶啦撕破；晃动手机可触发陀螺仪惯性摇晃。</p>
-    </section>
-
-    <!-- Tab 3: 光照 -->
-    <section id="tab-lighting" class="tab-content">
-      <div class="preset-row" id="light-presets">
-        <button class="chip-btn active" data-light="starlight">星夜紫</button>
-        <button class="chip-btn" data-light="studio">棚拍柔光</button>
-        <button class="chip-btn" data-light="sunset">暖阳轮廓</button>
-        <button class="chip-btn" data-light="cyber">赛博霓虹</button>
-      </div>
-      <div class="slider-group">
-        <div class="slider-row">
-          <label>主光角度</label>
-          <input type="range" id="sl-light-angle" min="0" max="360" value="42" />
-          <span id="val-light-angle">42°</span>
-        </div>
-        <div class="slider-row">
-          <label>光强</label>
-          <input type="range" id="sl-light-int" min="30" max="200" value="120" />
-          <span id="val-light-int">120%</span>
-        </div>
-        <div class="slider-row">
-          <label>轮廓光</label>
-          <input type="range" id="sl-rim-int" min="0" max="200" value="110" />
-          <span id="val-rim-int">110%</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- Tab 4: 环境 -->
-    <section id="tab-env" class="tab-content">
-      <div class="toggle-row">
-        <span>星空粒子特效</span>
-        <input type="checkbox" id="chk-stars" checked />
-      </div>
-      <div class="toggle-row">
-        <span>陀螺仪晃动 / 视差</span>
-        <input type="checkbox" id="chk-motion" checked />
-      </div>
-      <div class="toggle-row">
-        <span>待机呼吸动画</span>
-        <input type="checkbox" id="chk-breathe" checked />
-      </div>
-      <div class="preset-row" id="bg-presets" style="margin-top:10px;">
-        <button class="chip-btn active" data-bg="violet">星云紫</button>
-        <button class="chip-btn" data-bg="midnight">午夜蓝</button>
-        <button class="chip-btn" data-bg="rose">绯红梦境</button>
-        <button class="chip-btn" data-bg="obsidian">暗黑影棚</button>
-      </div>
-    </section>
-  </aside>
-
-  <!-- 左下角操作提示 -->
-  <div id="bottom-hint" class="ui-chrome">单指拖动旋转 / 双指缩放</div>
-
-  <!-- 右下角快捷控制胶囊 -->
-  <div id="bottom-dock">
-    <button id="btn-pause" class="dock-btn ui-chrome" title="暂停动画">⏸</button>
+  <!-- 快捷操作胶囊（位于右上角下方，绝不遮挡角色） -->
+  <div id="quick-dock">
+    <button id="btn-pause" class="dock-btn ui-chrome" title="暂停/继续动画">⏸</button>
     <button id="btn-reset" class="dock-btn ui-chrome" title="重置视角">↺</button>
     <button id="btn-photo" class="dock-btn ui-chrome accent" title="拍照保存">📷</button>
     <button id="btn-hide-ui" class="dock-btn" title="隐藏/显示 UI">👁</button>
   </div>
 
-  <!-- 离线打包的 Three.js（CI 构建自动生成），本地浏览器调试时自动回退 CDN -->
+  <!-- 底部模式提示条 -->
+  <div id="mode-toast" class="ui-chrome">单指拖动旋转 · 双指缩放</div>
+
+  <!-- 主控制抽屉（竖屏在底部贴边不挡角色；横屏在左侧悬浮） -->
+  <section id="control-sheet" class="ui-chrome">
+    <!-- 顶部标签栏 + 折叠按钮 -->
+    <div class="sheet-top">
+      <div class="sheet-tabs">
+        <button class="tab-btn active" data-tab="stockings">🧦 丝袜</button>
+        <button class="tab-btn" data-tab="interact">✋ 互动</button>
+        <button class="tab-btn" data-tab="lighting">☀️ 光照</button>
+        <button class="tab-btn" data-tab="env">✨ 场景</button>
+      </div>
+      <button id="btn-collapse-sheet" class="mini-btn" title="展开/收起面板">⌄</button>
+    </div>
+
+    <div class="sheet-body" id="sheet-body">
+      <!-- Tab 1: 丝袜 -->
+      <div id="tab-stockings" class="tab-content active">
+        <div class="preset-grid" id="preset-grid"></div>
+
+        <div class="slider-group">
+          <div class="slider-row">
+            <label>光泽</label>
+            <input type="range" id="sl-gloss" min="0" max="100" value="55" />
+            <span id="val-gloss">55%</span>
+          </div>
+          <div class="slider-row">
+            <label>丹尼数</label>
+            <input type="range" id="sl-denier" min="5" max="100" value="25" />
+            <span id="val-denier">25D</span>
+          </div>
+          <div class="slider-row">
+            <label>袜长</label>
+            <input type="range" id="sl-height" min="8" max="100" value="94" />
+            <span id="val-height">94%</span>
+          </div>
+        </div>
+
+        <div class="panel-actions">
+          <button id="btn-repair-tear" class="pill-btn">✨ 修复破洞</button>
+          <button id="btn-pick-leg" class="pill-btn">🎯 指定腿部网格</button>
+        </div>
+      </div>
+
+      <!-- Tab 2: 互动（拉扯 / 撕裂 / 褪袜 / 软体摇晃物理） -->
+      <div id="tab-interact" class="tab-content">
+        <div class="mode-grid" id="mode-grid">
+          <button class="mode-btn active" data-mode="orbit">🔄 旋转视角</button>
+          <button class="mode-btn" data-mode="pull">🤏 拉扯丝袜</button>
+          <button class="mode-btn" data-mode="tear">⚡ 划屏撕裂</button>
+          <button class="mode-btn" data-mode="slide">⬇️ 向下褪袜</button>
+          <button class="mode-btn" data-mode="poke">💫 揉/戳物理</button>
+          <button class="mode-btn" data-mode="pick_jiggle">📌 加摇晃点</button>
+        </div>
+
+        <div class="slider-group">
+          <div class="slider-row">
+            <label>Q弹度</label>
+            <input type="range" id="sl-stiffness" min="18" max="110" value="44" />
+            <span id="val-stiffness">44</span>
+          </div>
+          <div class="slider-row">
+            <label>余震</label>
+            <input type="range" id="sl-damping" min="8" max="60" value="18" />
+            <span id="val-damping">18</span>
+          </div>
+          <div class="slider-row">
+            <label>破洞</label>
+            <input type="range" id="sl-tear-size" min="8" max="42" value="18" />
+            <span id="val-tear-size">18</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 3: 光照 -->
+      <div id="tab-lighting" class="tab-content">
+        <div class="preset-row" id="light-presets">
+          <button class="chip-btn active" data-light="starlight">星夜紫</button>
+          <button class="chip-btn" data-light="studio">棚拍柔光</button>
+          <button class="chip-btn" data-light="sunset">暖阳轮廓</button>
+          <button class="chip-btn" data-light="cyber">赛博霓虹</button>
+        </div>
+        <div class="slider-group">
+          <div class="slider-row">
+            <label>主光角</label>
+            <input type="range" id="sl-light-angle" min="0" max="360" value="38" />
+            <span id="val-light-angle">38°</span>
+          </div>
+          <div class="slider-row">
+            <label>亮度</label>
+            <input type="range" id="sl-light-int" min="40" max="200" value="125" />
+            <span id="val-light-int">125%</span>
+          </div>
+          <div class="slider-row">
+            <label>轮廓光</label>
+            <input type="range" id="sl-rim-int" min="0" max="200" value="120" />
+            <span id="val-rim-int">120%</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 4: 场景 & 动画 -->
+      <div id="tab-env" class="tab-content">
+        <div class="preset-row" id="bg-presets">
+          <button class="chip-btn active" data-bg="violet">星云紫</button>
+          <button class="chip-btn" data-bg="midnight">午夜蓝</button>
+          <button class="chip-btn" data-bg="rose">绯红梦境</button>
+          <button class="chip-btn" data-bg="obsidian">暗黑影棚</button>
+        </div>
+        <div class="toggle-grid">
+          <label class="toggle-pill"><input type="checkbox" id="chk-stars" checked /><span>星空粒子</span></label>
+          <label class="toggle-pill"><input type="checkbox" id="chk-motion" checked /><span>陀螺仪摇晃</span></label>
+          <label class="toggle-pill"><input type="checkbox" id="chk-breathe" checked /><span>呼吸待机</span></label>
+          <label class="toggle-pill"><input type="checkbox" id="chk-autorotate" /><span>自动展示转</span></label>
+        </div>
+        <div id="anim-clips-row" class="preset-row" style="margin-top:8px;"></div>
+      </div>
+    </div>
+  </section>
+
   <script src="vendor/three-bundle.js"></script>
   <script src="shaders/stockingShader.js"></script>
   <script src="physics/jiggleSystem.js"></script>

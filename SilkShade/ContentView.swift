@@ -22,17 +22,17 @@ struct ContentView: View {
 
             if let toast = toastMessage {
                 VStack {
-                    Spacer()
                     Text(toast)
                         .font(.system(size: 13, weight: .medium))
                         .foregroundColor(.white)
                         .padding(.horizontal, 16)
-                        .padding(.vertical, 10)
+                        .padding(.vertical, 9)
                         .background(.ultraThinMaterial, in: Capsule())
-                        .padding(.bottom, 76)
-                        .transition(.opacity.combined(with: .move(edge: .bottom)))
+                        .padding(.top, 64)
+                    Spacer()
                 }
                 .allowsHitTesting(false)
+                .transition(.opacity.combined(with: .move(edge: .top)))
             }
 
             if isDisguised {
@@ -85,7 +85,6 @@ struct ContentView: View {
     }
 }
 
-/// 老板键伪装界面：看起来像极简备忘录，三击标题返回
 private struct DisguiseNotesView: View {
     let onUnlock: () -> Void
     @State private var noteText = """

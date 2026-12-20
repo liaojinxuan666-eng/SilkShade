@@ -1,25 +1,28 @@
 (function () {
   window.STOCKING_PRESETS = [
-    { id: "sheer_black", name: "极薄黑丝", color: [0.06, 0.05, 0.08], sheer: 0.52, gloss: 0.48, height: 0.96, pattern: 0, swatch: "linear-gradient(135deg,#2a2130,#09070d)" },
-    { id: "classic_black", name: "经典黑丝", color: [0.04, 0.04, 0.06], sheer: 0.34, gloss: 0.42, height: 0.96, pattern: 0, swatch: "linear-gradient(135deg,#18151d,#050408)" },
-    { id: "gloss_black", name: "亮面黑丝", color: [0.05, 0.04, 0.08], sheer: 0.36, gloss: 0.92, height: 0.96, pattern: 0, swatch: "linear-gradient(135deg,#5a4c6e,#0b0910)" },
-    { id: "pearl_white", name: "珍珠白丝", color: [0.95, 0.92, 0.97], sheer: 0.40, gloss: 0.68, height: 0.96, pattern: 0, swatch: "linear-gradient(135deg,#ffffff,#d8cde3)" },
-    { id: "natural_skin", name: "自然肤色", color: [0.95, 0.78, 0.72], sheer: 0.95, gloss: 0.22, height: 0.05, pattern: 0, swatch: "linear-gradient(135deg,#f8d4c5,#e6b09c)" },
-    { id: "smoke_grad", name: "烟灰渐变", color: [0.16, 0.14, 0.22], sheer: 0.45, gloss: 0.55, height: 0.92, pattern: 4, swatch: "linear-gradient(180deg,#cbb8d8,#211b2b)" },
-    { id: "amethyst", name: "紫晶丝缎", color: [0.28, 0.12, 0.42], sheer: 0.42, gloss: 0.80, height: 0.96, pattern: 0, swatch: "linear-gradient(135deg,#8b48c9,#2a1040)" },
-    { id: "floral_lace", name: "花卉蕾丝", color: [0.08, 0.06, 0.10], sheer: 0.58, gloss: 0.45, height: 0.88, pattern: 3, swatch: "radial-gradient(circle,#403050 25%,#120d18 65%)" },
-    { id: "diamond", name: "菱格提花", color: [0.07, 0.06, 0.10], sheer: 0.48, gloss: 0.52, height: 0.92, pattern: 1, swatch: "repeating-linear-gradient(45deg,#1d1624 0 4px,#463757 4px 6px)" },
-    { id: "fine_net", name: "细网丝袜", color: [0.05, 0.04, 0.07], sheer: 0.66, gloss: 0.35, height: 0.92, pattern: 2, swatch: "repeating-linear-gradient(45deg,#0f0b14 0 3px,#665578 3px 4px)" },
-    { id: "lace_thigh", name: "蕾丝过膝", color: [0.05, 0.04, 0.07], sheer: 0.38, gloss: 0.56, height: 0.72, pattern: 5, swatch: "linear-gradient(180deg,#f5d0c0 0 28%,#181220 32% 100%)" },
-    { id: "white_thigh", name: "白丝过膝", color: [0.96, 0.93, 0.98], sheer: 0.36, gloss: 0.64, height: 0.72, pattern: 5, swatch: "linear-gradient(180deg,#f5d0c0 0 28%,#ffffff 32% 100%)" }
+    { id: "sheer_black", name: "极薄黑丝", color: [0.05, 0.04, 0.07], denier: 14, gloss: 0.58, height: 0.96, pattern: 0, swatch: "linear-gradient(135deg,#3b2d47,#0a070f)" },
+    { id: "classic_black", name: "经典黑丝", color: [0.03, 0.03, 0.05], denier: 28, gloss: 0.48, height: 0.96, pattern: 0, swatch: "linear-gradient(135deg,#1d1724,#050408)" },
+    { id: "gloss_black", name: "亮面黑丝", color: [0.04, 0.03, 0.07], denier: 32, gloss: 0.96, height: 0.96, pattern: 0, swatch: "linear-gradient(135deg,#786491,#0b0912)" },
+    { id: "pearl_white", name: "珍珠白丝", color: [0.98, 0.95, 1.00], denier: 34, gloss: 0.72, height: 0.96, pattern: 0, swatch: "linear-gradient(135deg,#ffffff,#d8cde6)" },
+    { id: "natural_skin", name: "自然裸足", color: [0.98, 0.80, 0.72], denier: 5, gloss: 0.25, height: 0.04, pattern: 0, swatch: "linear-gradient(135deg,#fad8c8,#e8b49e)" },
+    { id: "smoke_grad", name: "烟灰渐变", color: [0.14, 0.12, 0.20], denier: 26, gloss: 0.56, height: 0.94, pattern: 4, swatch: "linear-gradient(180deg,#d8c4e3,#1e1829)" },
+    { id: "amethyst", name: "紫晶丝缎", color: [0.32, 0.12, 0.48], denier: 26, gloss: 0.85, height: 0.96, pattern: 0, swatch: "linear-gradient(135deg,#9f57e0,#2b0f42)" },
+    { id: "floral_lace", name: "花卉蕾丝", color: [0.06, 0.04, 0.09], denier: 22, gloss: 0.50, height: 0.90, pattern: 3, swatch: "radial-gradient(circle,#4d3861 25%,#120d1a 65%)" },
+    { id: "diamond", name: "菱格提花", color: [0.05, 0.04, 0.08], denier: 24, gloss: 0.55, height: 0.92, pattern: 1, swatch: "repeating-linear-gradient(45deg,#1d1624 0 4px,#57426e 4px 6px)" },
+    { id: "fine_net", name: "细网渔网", color: [0.04, 0.03, 0.06], denier: 36, gloss: 0.38, height: 0.92, pattern: 2, swatch: "repeating-linear-gradient(45deg,#0f0b14 0 3px,#715e87 3px 4px)" },
+    { id: "lace_thigh", name: "蕾丝过膝", color: [0.04, 0.03, 0.06], denier: 30, gloss: 0.58, height: 0.72, pattern: 5, swatch: "linear-gradient(180deg,#fad8c8 0 28%,#181220 32% 100%)" },
+    { id: "white_thigh", name: "白丝过膝", color: [0.98, 0.95, 1.00], denier: 34, gloss: 0.68, height: 0.72, pattern: 5, swatch: "linear-gradient(180deg,#fad8c8 0 28%,#ffffff 32% 100%)" }
   ];
 
+  // 外层独立丝袜壳 Vertex Shader：只拉扯外层丝袜，绝不拉弯内层皮肤腿！
   const VERTEX_SHADER = `
     varying vec2 vUv;
     varying vec3 vNormalW;
     varying vec3 vPosW;
     varying float vStretch;
+    varying float vShellLift;
 
+    uniform float uShellOffset;
     uniform vec3 uGrabPoint;
     uniform vec3 uPullVector;
     uniform float uPullRadius;
@@ -27,22 +30,39 @@
 
     void main() {
       vUv = uv;
-      vec4 worldPos = modelMatrix * vec4(position, 1.0);
+      vec3 displaced = position + normal * uShellOffset;
+      vec4 worldPos = modelMatrix * vec4(displaced, 1.0);
+      vec3 worldNormal = normalize(mat3(modelMatrix) * normal);
 
+      // 局部弹性拉扯：高斯权重 + 只沿外向/切向平滑拔起
       float d = distance(worldPos.xyz, uGrabPoint);
-      float influence = exp(-(d * d) / max(0.0001, uPullRadius * uPullRadius));
-      vec3 offset = uPullVector * influence * uPullStrength;
+      float w = exp(-(d * d) / max(0.0001, uPullRadius * uPullRadius));
+      vec3 pullDisp = uPullVector * w * uPullStrength;
 
-      worldPos.xyz += offset;
-      vStretch = clamp(length(offset) * 5.0, 0.0, 1.0);
+      // 防止把丝袜往腿肉里面按进去（穿模保护）
+      float inward = dot(pullDisp, worldNormal);
+      if (inward < 0.0) {
+        pullDisp -= worldNormal * inward * 0.92;
+      }
+
+      worldPos.xyz += pullDisp;
+      float lift = length(pullDisp);
+      vStretch = clamp(lift * 11.0, 0.0, 1.0);
+      vShellLift = lift;
+
+      // 近似扰动法线，让拉起来的丝袜尖峰有真实立体高光
+      vec3 toGrab = worldPos.xyz - uGrabPoint;
+      float grad = -2.0 * w / max(0.0001, uPullRadius * uPullRadius);
+      vec3 perturbedN = normalize(worldNormal - toGrab * grad * lift * 0.35);
 
       vPosW = worldPos.xyz;
-      vNormalW = normalize(mat3(modelMatrix) * normal);
+      vNormalW = perturbedN;
 
       gl_Position = projectionMatrix * viewMatrix * worldPos;
     }
   `;
 
+  // 基于 Beer-Lambert 光学透射率 + 各向异性丝绸高光 + 真实 Alpha 破洞的丝袜 Fragment Shader
   const FRAGMENT_SHADER = `
     precision highp float;
 
@@ -50,12 +70,12 @@
     varying vec3 vNormalW;
     varying vec3 vPosW;
     varying float vStretch;
+    varying float vShellLift;
 
-    uniform vec3 uSkinColor;
     uniform vec3 uStockingColor;
-    uniform float uSheer;
-    uniform float uGloss;
-    uniform float uStockingTop;
+    uniform float uDenier;       // 5 ~ 100
+    uniform float uGloss;        // 0 ~ 1
+    uniform float uStockingTop;  // 0 ~ 1
     uniform int uPattern;
     uniform vec3 uLightDir;
     uniform vec3 uLightColor;
@@ -63,37 +83,42 @@
     uniform vec3 uRimColor;
     uniform float uRimIntensity;
     uniform sampler2D uTearMask;
-    uniform float uUseLegHeightMask;
     uniform float uLegMinY;
     uniform float uLegMaxY;
 
-    // 程序化花纹：0=纯色, 1=菱格, 2=细网, 3=花卉蕾丝, 4=烟灰渐变, 5=过膝蕾丝边
     float evalPattern(vec2 uv, float legH, out float laceBand) {
       laceBand = 0.0;
-      vec2 pUv = uv * vec2(1.0, 1.0 + vStretch * 0.35);
+      vec2 pUv = uv * vec2(1.0 + vStretch * 0.25, 1.0 + vStretch * 0.45);
 
       if (uPattern == 1) {
-        vec2 g = fract(pUv * vec2(18.0, 36.0)) - 0.5;
+        // 菱格提花
+        vec2 g = fract(pUv * vec2(16.0, 34.0)) - 0.5;
         float dia = abs(g.x) + abs(g.y);
-        return smoothstep(0.36, 0.44, dia) * 0.45 + 0.55;
+        float rib = smoothstep(0.38, 0.46, dia);
+        return mix(0.52, 1.0, rib);
       } else if (uPattern == 2) {
-        vec2 g = abs(fract(pUv * vec2(32.0, 64.0)) - 0.5);
-        float net = max(smoothstep(0.38, 0.46, g.x + g.y), smoothstep(0.42, 0.49, max(g.x, g.y)));
-        return mix(0.18, 1.0, net);
+        // 细网渔网（网眼完全透明露出底下皮肤！）
+        vec2 g = abs(fract(pUv * vec2(26.0, 56.0)) - 0.5);
+        float d1 = abs((g.x + g.y) - 0.5);
+        float strand = 1.0 - smoothstep(0.055, 0.095, d1);
+        return strand;
       } else if (uPattern == 3) {
-        vec2 cell = fract(pUv * vec2(10.0, 22.0)) - 0.5;
+        // 花卉蕾丝
+        vec2 cell = fract(pUv * vec2(9.0, 20.0)) - 0.5;
         float r = length(cell);
         float a = atan(cell.y, cell.x);
-        float petal = 0.24 + 0.10 * cos(a * 6.0);
+        float petal = 0.24 + 0.11 * cos(a * 6.0);
         float flower = 1.0 - smoothstep(petal - 0.04, petal + 0.04, r);
-        return mix(0.42, 1.0, flower);
+        return mix(0.32, 1.0, flower);
       } else if (uPattern == 4) {
-        return clamp(mix(1.0, 0.28, legH), 0.15, 1.0);
+        // 烟灰渐变（脚踝厚、大腿极薄）
+        return clamp(mix(1.15, 0.24, legH), 0.15, 1.15);
       } else if (uPattern == 5) {
+        // 过膝袜蕾丝袜口
         float distTop = abs(legH - uStockingTop);
-        if (distTop < 0.065) {
+        if (distTop < 0.068) {
           float wave = 0.5 + 0.5 * sin(uv.x * 62.8318);
-          laceBand = smoothstep(0.065, 0.01, distTop) * (0.55 + 0.45 * wave);
+          laceBand = smoothstep(0.068, 0.012, distTop) * (0.55 + 0.45 * wave);
         }
         return 1.0;
       }
@@ -106,60 +131,62 @@
       vec3 L = normalize(uLightDir);
       vec3 H = normalize(L + V);
 
-      float NdotV = clamp(abs(dot(N, V)), 0.0, 1.0);
-      float NdotL = dot(N, L);
-
-      // 二次元柔和半兰伯特光影
-      float toonDiff = smoothstep(-0.25, 0.55, NdotL) * 0.72 + 0.35;
-
-      // 归一化腿部高度 (0=脚踝, 1=大腿根)
-      float legH = uUseLegHeightMask > 0.5
-        ? clamp((vPosW.y - uLegMinY) / max(0.001, uLegMaxY - uLegMinY), 0.0, 1.0)
-        : vUv.y;
-
-      // 袜长裁切 + 袜口堆积感
+      float legH = clamp((vPosW.y - uLegMinY) / max(0.001, uLegMaxY - uLegMinY), 0.0, 1.0);
       float inStocking = 1.0 - smoothstep(uStockingTop - 0.012, uStockingTop + 0.012, legH);
+      if (inStocking < 0.01) discard;
 
-      // 采样动态撕裂遮罩 (R通道: 1=完整, 0=撕破; G通道: 边缘抽丝高亮)
+      // 破洞遮罩采样（R=1 完整, R=0 撕破直接透出底下真皮肤; G=撕裂卷边抽丝）
       vec4 tearSample = texture2D(uTearMask, vUv);
       float tearIntact = tearSample.r;
       float tearEdge = tearSample.g;
+      if (tearIntact < 0.06 && tearEdge < 0.08) discard;
 
       float laceBand = 0.0;
       float patternDensity = evalPattern(vUv, legH, laceBand);
 
-      // 菲涅尔透肉：正对镜头透肤色，边缘纤维堆叠变深，拉扯时局部变薄透肉
-      float fresnel = pow(1.0 - NdotV, 2.15);
-      float effectiveSheer = clamp(uSheer + vStretch * 0.32, 0.05, 0.98);
-      float stockCoverage = mix(1.0 - effectiveSheer, 0.96, fresnel);
-      stockCoverage *= patternDensity;
-      stockCoverage = clamp(stockCoverage + laceBand * 0.35, 0.0, 1.0);
+      // Beer-Lambert 丹尼数光学透射模型：
+      // 视角越贴边 (NdotV 越小)，光线穿过纤维路径越长，丝袜越浓黑/浓郁；正对视线自然透出底下粉嫩皮肤！
+      float NdotV = clamp(abs(dot(N, V)), 0.08, 1.0);
+      float denierFactor = (uDenier / 30.0) * (1.0 - vStretch * 0.52);
+      float opticalDepth = (denierFactor * 0.72) / pow(NdotV, 0.85);
+      float opacity = 1.0 - exp(-opticalDepth);
 
-      float finalMask = inStocking * tearIntact * stockCoverage;
+      // 细微纵向尼龙微织纹（近看更有质感）
+      float microWeave = 0.96 + 0.04 * sin(vUv.x * 320.0) * cos(vUv.y * 520.0);
 
-      // 丝袜与皮肤底色混合
-      vec3 baseAlbedo = mix(uSkinColor, uStockingColor, finalMask);
+      float alpha = clamp(opacity * patternDensity * microWeave + laceBand * 0.42, 0.0, 0.97);
+      alpha *= inStocking;
 
-      // 破洞撕裂边缘加深 + 微微脱丝光泽
-      baseAlbedo = mix(baseAlbedo, uStockingColor * 0.45, tearEdge * inStocking * 0.65);
+      // 撕裂边缘加深并卷边
+      float edgeBoost = tearEdge * (1.0 - tearIntact * 0.5);
+      alpha = clamp(alpha * tearIntact + edgeBoost * 0.75, 0.0, 0.98);
+      if (alpha < 0.03) discard;
 
-      // 袜口轻微勒肉阴影
-      float topCrease = exp(-pow((legH - uStockingTop) * 42.0, 2.0)) * step(0.08, uStockingTop);
-      baseAlbedo *= (1.0 - topCrease * 0.14);
+      // 各向异性纵向丝绸高光（Kajiya-Kay 近似）
+      vec3 T = normalize(cross(N, vec3(0.0, 1.0, 0.0)) + vec3(0.0001));
+      float TdotH = dot(T, H);
+      float sinTH = sqrt(max(0.0, 1.0 - TdotH * TdotH));
+      float anisoSpec = pow(sinTH, mix(24.0, 96.0, uGloss)) * (0.25 + 0.95 * uGloss);
 
-      // 双层高光：宽柔丝绸光泽 + 细锐尼龙反光
-      float specSoft = pow(max(dot(N, H), 0.0), mix(14.0, 42.0, uGloss)) * (0.28 + 0.55 * uGloss);
-      float specSharp = pow(max(dot(N, H), 0.0), mix(48.0, 140.0, uGloss)) * (0.15 + 0.75 * uGloss);
-      float sheenMask = mix(0.18, 1.0, finalMask);
-      vec3 specular = uLightColor * (specSoft + specSharp) * sheenMask * uLightIntensity * 0.55;
+      float NdotL = dot(N, L);
+      float diff = smoothstep(-0.25, 0.75, NdotL) * 0.65 + 0.35;
 
-      // 轮廓边缘光 (Rim Light)
-      float rim = pow(1.0 - NdotV, 3.2) * uRimIntensity * 0.45;
-      vec3 rimGlow = uRimColor * rim;
+      // 丝袜表面微绒边缘光
+      float fresnel = pow(1.0 - NdotV, 2.8);
+      vec3 sheenTint = mix(uStockingColor + vec3(0.18), uRimColor, 0.45);
+      vec3 rimGlow = sheenTint * fresnel * uRimIntensity * (0.35 + 0.55 * uGloss);
 
-      vec3 color = baseAlbedo * uLightColor * toonDiff * uLightIntensity + specular + rimGlow;
+      // 拉扯张力微高光
+      vec3 stretchSheen = vec3(0.85, 0.78, 1.0) * vStretch * 0.25;
 
-      gl_FragColor = vec4(color, 1.0);
+      vec3 col = uStockingColor * uLightColor * diff * uLightIntensity;
+      col += uLightColor * anisoSpec * uLightIntensity * 0.52;
+      col += rimGlow + stretchSheen;
+
+      // 破洞卷边略微加深更有立体感
+      col = mix(col, uStockingColor * 0.35, edgeBoost * 0.55);
+
+      gl_FragColor = vec4(col, alpha);
     }
   `;
 
@@ -181,42 +208,42 @@
     texture.needsUpdate = true;
 
     function tearAt(u, v, radiusPx) {
-      const cx = (u % 1 + 1) % 1 * 512;
+      const cx = (((u % 1) + 1) % 1) * 512;
       const cy = (1 - Math.max(0, Math.min(1, v))) * 512;
 
-      // 外圈脱丝边缘 (G通道)
-      const gradEdge = ctx.createRadialGradient(cx, cy, radiusPx * 0.5, cx, cy, radiusPx * 1.45);
-      gradEdge.addColorStop(0, "rgba(0, 255, 0, 0.95)");
-      gradEdge.addColorStop(0.7, "rgba(180, 220, 0, 0.75)");
+      // 卷边抽丝光晕 (G通道)
+      const gradEdge = ctx.createRadialGradient(cx, cy, radiusPx * 0.45, cx, cy, radiusPx * 1.4);
+      gradEdge.addColorStop(0, "rgba(0, 255, 0, 0.92)");
+      gradEdge.addColorStop(0.68, "rgba(160, 230, 0, 0.72)");
       gradEdge.addColorStop(1, "rgba(255, 0, 0, 0)");
       ctx.fillStyle = gradEdge;
       ctx.beginPath();
-      ctx.arc(cx, cy, radiusPx * 1.45, 0, Math.PI * 2);
+      ctx.arc(cx, cy, radiusPx * 1.4, 0, Math.PI * 2);
       ctx.fill();
 
-      // 中心撕裂破洞 (不规则锯齿多边形, R=0)
+      // 有机撕裂破洞 (R=0)
       ctx.fillStyle = "rgb(0, 0, 0)";
       ctx.beginPath();
-      const spikes = 11;
+      const spikes = 13;
       for (let i = 0; i <= spikes; i++) {
         const ang = (i / spikes) * Math.PI * 2;
-        const jitter = 0.68 + Math.random() * 0.48;
+        const jitter = 0.65 + Math.random() * 0.52;
         const rx = cx + Math.cos(ang) * radiusPx * jitter;
-        const ry = cy + Math.sin(ang) * radiusPx * jitter * 1.25;
+        const ry = cy + Math.sin(ang) * radiusPx * jitter * 1.35;
         if (i === 0) ctx.moveTo(rx, ry);
         else ctx.lineTo(rx, ry);
       }
       ctx.closePath();
       ctx.fill();
 
-      // 竖向抽丝细纹
-      ctx.strokeStyle = "rgba(80, 255, 0, 0.55)";
-      ctx.lineWidth = 1.5;
-      for (let k = 0; k < 3; k++) {
-        const ox = (Math.random() - 0.5) * radiusPx;
+      // 纵向抽丝细纹 (Ladder runs)
+      ctx.strokeStyle = "rgba(70, 255, 0, 0.6)";
+      ctx.lineWidth = 1.4;
+      for (let k = 0; k < 4; k++) {
+        const ox = (Math.random() - 0.5) * radiusPx * 1.1;
         ctx.beginPath();
-        ctx.moveTo(cx + ox, cy - radiusPx * 1.8);
-        ctx.lineTo(cx + ox + (Math.random() - 0.5) * 4, cy + radiusPx * 2.1);
+        ctx.moveTo(cx + ox, cy - radiusPx * (1.2 + Math.random() * 1.4));
+        ctx.lineTo(cx + ox + (Math.random() - 0.5) * 3, cy + radiusPx * (1.5 + Math.random() * 1.8));
         ctx.stroke();
       }
 
@@ -230,25 +257,27 @@
     return new THREE.ShaderMaterial({
       vertexShader: VERTEX_SHADER,
       fragmentShader: FRAGMENT_SHADER,
+      transparent: true,
+      depthWrite: false,
+      side: THREE.DoubleSide,
       uniforms: {
-        uSkinColor: { value: new THREE.Color(0xf6d0be) },
-        uStockingColor: { value: new THREE.Color(0.04, 0.04, 0.06) },
-        uSheer: { value: 0.34 },
-        uGloss: { value: 0.48 },
-        uStockingTop: { value: 0.92 },
+        uShellOffset: { value: options.shellOffset ?? 0.0028 },
+        uStockingColor: { value: new THREE.Color(0.03, 0.03, 0.05) },
+        uDenier: { value: 25.0 },
+        uGloss: { value: 0.55 },
+        uStockingTop: { value: 0.94 },
         uPattern: { value: 0 },
         uLightDir: { value: new THREE.Vector3(0.6, 0.8, 0.7).normalize() },
-        uLightColor: { value: new THREE.Color(0xf8efff) },
-        uLightIntensity: { value: 1.2 },
+        uLightColor: { value: new THREE.Color(0xfff4ff) },
+        uLightIntensity: { value: 1.25 },
         uRimColor: { value: new THREE.Color(0xc57bff) },
-        uRimIntensity: { value: 1.1 },
+        uRimIntensity: { value: 1.2 },
         uTearMask: { value: tearTexture },
-        uUseLegHeightMask: { value: options.useLegHeightMask ? 1.0 : 0.0 },
-        uLegMinY: { value: options.legMinY ?? -1.2 },
-        uLegMaxY: { value: options.legMaxY ?? 0.1 },
+        uLegMinY: { value: options.legMinY ?? 0.04 },
+        uLegMaxY: { value: options.legMaxY ?? 0.96 },
         uGrabPoint: { value: new THREE.Vector3(0, -10, 0) },
         uPullVector: { value: new THREE.Vector3(0, 0, 0) },
-        uPullRadius: { value: 0.16 },
+        uPullRadius: { value: options.pullRadius ?? 0.072 },
         uPullStrength: { value: 0.0 }
       }
     });

@@ -11,6 +11,7 @@ final class BridgeCoordinator: NSObject, ObservableObject, WKScriptMessageHandle
 
     private let motionManager = CMMotionManager()
     private let lightImpact = UIImpactFeedbackGenerator(style: .light)
+    private let softImpact = UIImpactFeedbackGenerator(style: .soft)
     private let mediumImpact = UIImpactFeedbackGenerator(style: .medium)
     private let heavyImpact = UIImpactFeedbackGenerator(style: .heavy)
     private let rigidImpact = UIImpactFeedbackGenerator(style: .rigid)
@@ -21,6 +22,7 @@ final class BridgeCoordinator: NSObject, ObservableObject, WKScriptMessageHandle
     override init() {
         super.init()
         lightImpact.prepare()
+        softImpact.prepare()
         mediumImpact.prepare()
         heavyImpact.prepare()
         rigidImpact.prepare()
@@ -33,7 +35,7 @@ final class BridgeCoordinator: NSObject, ObservableObject, WKScriptMessageHandle
 
     private func startMotionUpdates() {
         guard motionManager.isDeviceMotionAvailable else { return }
-        motionManager.deviceMotionUpdateInterval = 1.0 / 30.0
+        motionManager.deviceMotionUpdateInterval = 1.0 / 45.0
         motionManager.startDeviceMotionUpdates(to: .main) { [weak self] motion, _ in
             guard let self = self, self.motionEnabled, let m = motion else { return }
             let ax = m.userAcceleration.x
@@ -59,10 +61,13 @@ final class BridgeCoordinator: NSObject, ObservableObject, WKScriptMessageHandle
             let style = body["style"] as? String ?? "light"
             triggerHaptic(style)
 
-        case "importModel":
-            DispatchQueue.main.async {
-                self.onRequestImport?()
+        case "toast":
+            if let text = body["text"] as? String {
+                DispatchQueue.main.async { self.onToast?(text) }
             }
+
+        case "importModel":
+            DispatchQueue.main.async { self.onRequestImport?() }
 
         case "listModels":
             pushModelList()
@@ -77,9 +82,7 @@ final class BridgeCoordinator: NSObject, ObservableObject, WKScriptMessageHandle
             motionEnabled = body["enabled"] as? Bool ?? true
 
         case "toggleDisguise":
-            DispatchQueue.main.async {
-                self.onToggleDisguise?()
-            }
+            DispatchQueue.main.async { self.onToggleDisguise?() }
 
         case "savePhoto":
             if let base64 = body["dataUrl"] as? String {
@@ -109,6 +112,8 @@ final class BridgeCoordinator: NSObject, ObservableObject, WKScriptMessageHandle
     private func triggerHaptic(_ style: String) {
         DispatchQueue.main.async {
             switch style {
+            case "soft":
+                self.softImpact.impactOccurred(intensity: 0.7)
             case "light":
                 self.lightImpact.impactOccurred(intensity: 0.65)
             case "medium":
@@ -116,9 +121,9 @@ final class BridgeCoordinator: NSObject, ObservableObject, WKScriptMessageHandle
             case "heavy":
                 self.heavyImpact.impactOccurred(intensity: 1.0)
             case "tear":
-                self.rigidImpact.impactOccurred(intensity: 0.9)
+                self.rigidImpact.impactOccurred(intensity: 0.92)
             case "snap":
-                self.heavyImpact.impactOccurred(intensity: 0.95)
+                self.heavyImpact.impactOccurred(intensity: 0.96)
             case "success":
                 self.notifyFeedback.notificationOccurred(.success)
             default:
