@@ -1,0 +1,12 @@
+# Generated offline vendor bundles (built by scripts/bundle-vendor.sh & CI)
+SilkShade/Web/vendor/three-bundle.js
+SilkShade/Web/vendor/draco/
+
+# Xcode & build artifacts
+SilkShade.xcodeproj/
+build/
+Payload/
+*.ipa
+*.xcworkspace/
+DerivedData/
+.DS_Store

@@ -1,10 +1,10 @@
 (function () {
   const JIGGLE_KEYWORDS = [
     "breast", "bust", "chest_l", "chest_r", "mune", "oppai", "胸", "乳",
-    "skirt", "裙", "hair", "髪", "ribbon", "cape", "sleeve"
+    "skirt", "裙", "hair", "髪", "ribbon", "bow", "cape", "sleeve", "tail"
   ];
 
-  // 1) 骨骼/节点弹簧（用于导入的 .glb/.vrm 骨骼 + 裙摆/头发）
+  // 1) 骨骼/节点弹簧（用于导入的 .glb/.vrm 骨骼 + 裙摆/头发/蝴蝶结）
   class BoneSpringNode {
     constructor(object3D, options = {}) {
       this.obj = object3D;
@@ -24,6 +24,14 @@
       this.vel.x += ix;
       this.vel.y += iy;
       this.vel.z += iz;
+    }
+
+    resetPose() {
+      this.disp.set(0, 0, 0);
+      this.vel.set(0, 0, 0);
+      this.obj.position.copy(this.basePos);
+      this.obj.rotation.copy(this.baseRot);
+      this.obj.scale.copy(this.baseScale);
     }
 
     step(dt, stiffness, damping, accel) {
@@ -69,7 +77,7 @@
     }
   }
 
-  // 2) 真软体顶点形变器（对没有独立骨骼的网格或素体表面，直接平滑驱动局部顶点肉感波动！）
+  // 2) 真软体顶点形变器（对没有独立骨骼的网格或素体表面，直接平滑驱动局部顶点肉感波动）
   class SoftVertexZone {
     constructor(mesh, localCenter, radius, options = {}) {
       this.mesh = mesh;
@@ -79,19 +87,27 @@
       this.vel = new THREE.Vector3();
       this.strength = options.strength ?? 0.032;
       this.maxDisp = options.maxDisp ?? 0.22;
+      this.isCustom = Boolean(options.isCustom);
 
+      // 若同一 geometry 被多个网格共享，先独立克隆，避免在左腿加点却牵连右腿
+      if (mesh.geometry.userData._softOwner && mesh.geometry.userData._softOwner !== mesh) {
+        mesh.geometry = mesh.geometry.clone();
+      }
       const geo = mesh.geometry;
+      geo.userData._softOwner = mesh;
+
       const posAttr = geo.attributes.position;
       if (!geo.userData._origPositions) {
         geo.userData._origPositions = new Float32Array(posAttr.array);
       }
 
-      // 预计算受影响的顶点索引和光滑高斯权重
+      // 预计算受影响的顶点索引和光滑三次权重
       this.indices = [];
       this.weights = [];
+      const orig = geo.userData._origPositions;
       const v = new THREE.Vector3();
       for (let i = 0; i < posAttr.count; i++) {
-        v.fromBufferAttribute(posAttr, i);
+        v.set(orig[i * 3], orig[i * 3 + 1], orig[i * 3 + 2]);
         const d = v.distanceTo(localCenter);
         if (d < radius) {
           const t = 1.0 - d / radius;
@@ -147,12 +163,43 @@
       this.lastCamAzimuth = 0;
     }
 
+    restoreSoftMeshes(zones) {
+      const meshes = new Set(zones.map((z) => z.mesh));
+      meshes.forEach((mesh) => {
+        const geo = mesh.geometry;
+        const orig = geo?.userData?._origPositions;
+        const pos = geo?.attributes?.position;
+        if (orig && pos) {
+          pos.array.set(orig);
+          pos.needsUpdate = true;
+          if (pos.count <= 4000) geo.computeVertexNormals();
+        }
+      });
+    }
+
     clear() {
+      this.restoreSoftMeshes(this.softZones);
       this.nodes = [];
       this.softZones = [];
     }
 
+    clearCustomSoftZones() {
+      const removed = this.softZones.filter((z) => z.isCustom);
+      this.softZones = this.softZones.filter((z) => !z.isCustom);
+      this.restoreSoftMeshes(removed);
+      return removed.length;
+    }
+
+    getStats() {
+      return {
+        bones: this.nodes.length,
+        softZones: this.softZones.length,
+        customZones: this.softZones.filter((z) => z.isCustom).length
+      };
+    }
+
     registerBone(object3D, options) {
+      if (this.nodes.some((n) => n.obj === object3D)) return;
       this.nodes.push(new BoneSpringNode(object3D, options));
     }
 
@@ -167,6 +214,7 @@
     autoBindFromRoot(root) {
       root.traverse((obj) => {
         const n = (obj.name || "").toLowerCase();
+        if (n.includes("_stockingshell")) return;
         if (JIGGLE_KEYWORDS.some((kw) => n.includes(kw))) {
           const isSoft = n.includes("breast") || n.includes("bust") || n.includes("胸") || n.includes("mune") || n.includes("jiggle_soft");
           this.registerBone(obj, {
@@ -243,14 +291,16 @@
         const geo = mesh.geometry;
         const orig = geo.userData._origPositions;
         const pos = geo.attributes.position;
-        if (!orig) return;
+        if (!orig || !pos) return;
         pos.array.set(orig);
 
+        let moved = false;
         for (const z of this.softZones) {
           if (z.mesh !== mesh) continue;
           const dx = z.disp.x * z.strength;
           const dy = z.disp.y * z.strength;
           const dz = z.disp.z * z.strength;
+          if (dx * dx + dy * dy + dz * dz > 1e-10) moved = true;
           const idxs = z.indices;
           const ws = z.weights;
           for (let k = 0; k < idxs.length; k++) {
@@ -262,6 +312,9 @@
           }
         }
         pos.needsUpdate = true;
+        if (moved && pos.count <= 4000) {
+          geo.computeVertexNormals();
+        }
       });
 
       this.pendingAccel.multiplyScalar(0.75);
