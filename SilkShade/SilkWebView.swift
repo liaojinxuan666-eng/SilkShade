@@ -3,6 +3,23 @@ import WebKit
 import CoreMotion
 import UIKit
 
+private final class WeakScriptMessageHandler: NSObject, WKScriptMessageHandler {
+    weak var delegate: WKScriptMessageHandler?
+
+    init(_ delegate: WKScriptMessageHandler) {
+        self.delegate = delegate
+    }
+
+    func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage) {
+        delegate?.userContentController(userContentController, didReceive: message)
+    }
+}
+
+private struct ModelListPayload: Encodable {
+    let models: [StoredModel]
+    let selectId: String?
+}
+
 final class BridgeCoordinator: NSObject, ObservableObject, WKScriptMessageHandler, WKNavigationDelegate {
     weak var webView: WKWebView?
     var onRequestImport: (() -> Void)?
@@ -17,7 +34,9 @@ final class BridgeCoordinator: NSObject, ObservableObject, WKScriptMessageHandle
     private let rigidImpact = UIImpactFeedbackGenerator(style: .rigid)
     private let notifyFeedback = UINotificationFeedbackGenerator()
 
-    private var motionEnabled = true
+    private var userMotionEnabled = true
+    private var isAppActive = true
+    private var isDisguised = false
 
     override init() {
         super.init()
@@ -26,18 +45,60 @@ final class BridgeCoordinator: NSObject, ObservableObject, WKScriptMessageHandle
         mediumImpact.prepare()
         heavyImpact.prepare()
         rigidImpact.prepare()
-        startMotionUpdates()
+
+        NotificationCenter.default.addObserver(
+            self,
+            selector: #selector(handleWillResignActive),
+            name: UIApplication.willResignActiveNotification,
+            object: nil
+        )
+        NotificationCenter.default.addObserver(
+            self,
+            selector: #selector(handleDidBecomeActive),
+            name: UIApplication.didBecomeActiveNotification,
+            object: nil
+        )
+        syncMotionState()
     }
 
     deinit {
+        NotificationCenter.default.removeObserver(self)
         motionManager.stopDeviceMotionUpdates()
     }
 
+    func setDisguised(_ disguised: Bool) {
+        isDisguised = disguised
+        syncMotionState()
+    }
+
+    @objc private func handleWillResignActive() {
+        isAppActive = false
+        syncMotionState()
+    }
+
+    @objc private func handleDidBecomeActive() {
+        isAppActive = true
+        syncMotionState()
+    }
+
+    private func syncMotionState() {
+        let shouldRun = userMotionEnabled && isAppActive && !isDisguised
+        if shouldRun {
+            startMotionUpdates()
+        } else if motionManager.isDeviceMotionActive {
+            motionManager.stopDeviceMotionUpdates()
+        }
+    }
+
     private func startMotionUpdates() {
-        guard motionManager.isDeviceMotionAvailable else { return }
+        guard motionManager.isDeviceMotionAvailable, !motionManager.isDeviceMotionActive else { return }
         motionManager.deviceMotionUpdateInterval = 1.0 / 45.0
         motionManager.startDeviceMotionUpdates(to: .main) { [weak self] motion, _ in
-            guard let self = self, self.motionEnabled, let m = motion else { return }
+            guard let self = self,
+                  self.userMotionEnabled,
+                  self.isAppActive,
+                  !self.isDisguised,
+                  let m = motion else { return }
             let ax = m.userAcceleration.x
             let ay = m.userAcceleration.y
             let az = m.userAcceleration.z
@@ -79,7 +140,8 @@ final class BridgeCoordinator: NSObject, ObservableObject, WKScriptMessageHandle
             }
 
         case "setMotionEnabled":
-            motionEnabled = body["enabled"] as? Bool ?? true
+            userMotionEnabled = body["enabled"] as? Bool ?? true
+            syncMotionState()
 
         case "toggleDisguise":
             DispatchQueue.main.async { self.onToggleDisguise?() }
@@ -99,11 +161,10 @@ final class BridgeCoordinator: NSObject, ObservableObject, WKScriptMessageHandle
     }
 
     func pushModelList(selectModelId: String? = nil) {
-        let models = ModelStore.shared.listModels()
-        guard let data = try? JSONEncoder().encode(models),
+        let payload = ModelListPayload(models: ModelStore.shared.listModels(), selectId: selectModelId)
+        guard let data = try? JSONEncoder().encode(payload),
               let jsonStr = String(data: data, encoding: .utf8) else { return }
-        let selectArg = selectModelId.map { "\"\($0)\"" } ?? "null"
-        let js = "window.SilkNative && window.SilkNative.onModelListUpdated(\(jsonStr), \(selectArg));"
+        let js = "window.SilkNative && (function(p){window.SilkNative.onModelListUpdated(p.models,p.selectId);})(\(jsonStr));"
         DispatchQueue.main.async {
             self.webView?.evaluateJavaScript(js, completionHandler: nil)
         }
@@ -133,15 +194,38 @@ final class BridgeCoordinator: NSObject, ObservableObject, WKScriptMessageHandle
     }
 
     private func saveBase64Image(_ dataUrl: String) {
-        let cleaned = dataUrl.replacingOccurrences(of: "data:image/png;base64,", with: "")
+        let cleaned: String
+        if let commaIndex = dataUrl.firstIndex(of: ",") {
+            cleaned = String(dataUrl[dataUrl.index(after: commaIndex)...])
+        } else {
+            cleaned = dataUrl
+        }
         guard let imgData = Data(base64Encoded: cleaned),
               let image = UIImage(data: imgData) else {
             DispatchQueue.main.async { self.onToast?("截图解码失败") }
             return
         }
-        UIImageWriteToSavedPhotosAlbum(image, nil, nil, nil)
-        triggerHaptic("success")
-        DispatchQueue.main.async { self.onToast?("已保存到系统相册") }
+        UIImageWriteToSavedPhotosAlbum(
+            image,
+            self,
+            #selector(handlePhotoSave(_:didFinishSavingWithError:contextInfo:)),
+            nil
+        )
+    }
+
+    @objc private func handlePhotoSave(
+        _ image: UIImage,
+        didFinishSavingWithError error: Error?,
+        contextInfo: UnsafeRawPointer?
+    ) {
+        DispatchQueue.main.async {
+            if let error = error {
+                self.onToast?("相册保存失败：\(error.localizedDescription)")
+            } else {
+                self.triggerHaptic("success")
+                self.onToast?("已保存到系统相册")
+            }
+        }
     }
 }
 
@@ -158,7 +242,7 @@ struct SilkWebView: UIViewRepresentable {
         config.setURLSchemeHandler(SilkSchemeHandler(), forURLScheme: "silkshade")
 
         let contentController = WKUserContentController()
-        contentController.add(context.coordinator, name: "nativeBridge")
+        contentController.add(WeakScriptMessageHandler(context.coordinator), name: "nativeBridge")
         config.userContentController = contentController
 
         let webView = WKWebView(frame: .zero, configuration: config)

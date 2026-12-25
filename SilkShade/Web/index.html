@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>SILK & SHADE</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23b86bff'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -24,16 +25,35 @@
     </div>
   </header>
 
-  <!-- 快捷操作胶囊（位于右上角下方，绝不遮挡角色） -->
+  <!-- 右侧快捷操作胶囊（位于右上角下方，绝不遮挡角色） -->
   <div id="quick-dock">
+    <button id="btn-cam-full" class="dock-btn ui-chrome cam-preset active" data-cam="full" title="全身视角">全</button>
+    <button id="btn-cam-upper" class="dock-btn ui-chrome cam-preset" data-cam="upper" title="半身特写">上</button>
+    <button id="btn-cam-legs" class="dock-btn ui-chrome cam-preset" data-cam="legs" title="美腿特写">腿</button>
+    <div class="dock-sep ui-chrome"></div>
     <button id="btn-pause" class="dock-btn ui-chrome" title="暂停/继续动画">⏸</button>
     <button id="btn-reset" class="dock-btn ui-chrome" title="重置视角">↺</button>
     <button id="btn-photo" class="dock-btn ui-chrome accent" title="拍照保存">📷</button>
     <button id="btn-hide-ui" class="dock-btn" title="隐藏/显示 UI">👁</button>
   </div>
 
-  <!-- 底部模式提示条 -->
+  <!-- 顶部下方轻量模式提示 -->
   <div id="mode-toast" class="ui-chrome">单指拖动旋转 · 双指缩放</div>
+
+  <!-- 浏览器预览兜底 Toast（iOS 原生端由 SwiftUI Toast 接管） -->
+  <div id="web-toast" aria-live="polite"></div>
+
+  <!-- 删除模型确认弹层（避免 WKWebView 无 WKUIDelegate 时 window.confirm 失效） -->
+  <div id="confirm-modal" class="modal-backdrop" hidden>
+    <div class="modal-card">
+      <div class="modal-title" id="confirm-title">删除已导入模型？</div>
+      <div class="modal-desc" id="confirm-desc">删除后将从本地沙盒移除该文件。</div>
+      <div class="modal-actions">
+        <button id="confirm-cancel" class="pill-btn">取消</button>
+        <button id="confirm-ok" class="pill-btn danger">确认删除</button>
+      </div>
+    </div>
+  </div>
 
   <!-- 主控制抽屉（竖屏在底部贴边不挡角色；横屏在左侧悬浮） -->
   <section id="control-sheet" class="ui-chrome">
@@ -73,7 +93,7 @@
 
         <div class="panel-actions">
           <button id="btn-repair-tear" class="pill-btn">✨ 修复破洞</button>
-          <button id="btn-pick-leg" class="pill-btn">🎯 指定腿部网格</button>
+          <button id="btn-pick-leg" class="pill-btn">🎯 指定/移除腿部</button>
         </div>
       </div>
 
@@ -105,6 +125,11 @@
             <span id="val-tear-size">18</span>
           </div>
         </div>
+
+        <div class="panel-actions">
+          <button id="btn-clear-jiggle" class="pill-btn">🧹 清除自定义摇晃点</button>
+          <span id="physics-badge" class="status-badge">物理点 0</span>
+        </div>
       </div>
 
       <!-- Tab 3: 光照 -->
@@ -134,7 +159,7 @@
         </div>
       </div>
 
-      <!-- Tab 4: 场景 & 动画 -->
+      <!-- Tab 4: 场景 & 表情 & 动画 -->
       <div id="tab-env" class="tab-content">
         <div class="preset-row" id="bg-presets">
           <button class="chip-btn active" data-bg="violet">星云紫</button>
@@ -144,11 +169,13 @@
         </div>
         <div class="toggle-grid">
           <label class="toggle-pill"><input type="checkbox" id="chk-stars" checked /><span>星空粒子</span></label>
+          <label class="toggle-pill"><input type="checkbox" id="chk-stage" checked /><span>光环底座</span></label>
           <label class="toggle-pill"><input type="checkbox" id="chk-motion" checked /><span>陀螺仪摇晃</span></label>
           <label class="toggle-pill"><input type="checkbox" id="chk-breathe" checked /><span>呼吸待机</span></label>
           <label class="toggle-pill"><input type="checkbox" id="chk-autorotate" /><span>自动展示转</span></label>
         </div>
-        <div id="anim-clips-row" class="preset-row" style="margin-top:8px;"></div>
+        <div id="expression-row" class="preset-row" style="margin-top:8px;"></div>
+        <div id="anim-clips-row" class="preset-row" style="margin-top:6px;"></div>
       </div>
     </div>
   </section>

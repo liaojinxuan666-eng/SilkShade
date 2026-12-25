@@ -50,7 +50,7 @@ final class ModelStore {
             if accessed { sourceURL.stopAccessingSecurityScopedResource() }
         }
 
-        let cleanName = sourceURL.lastPathComponent
+        let cleanName = sanitizedFileName(sourceURL.lastPathComponent)
         let destURL = modelsDirectory.appendingPathComponent(cleanName)
         if FileManager.default.fileExists(atPath: destURL.path) {
             try FileManager.default.removeItem(at: destURL)
@@ -67,7 +67,16 @@ final class ModelStore {
     }
 
     func deleteModel(fileName: String) {
-        let target = modelsDirectory.appendingPathComponent(fileName)
+        let safeName = sanitizedFileName(fileName)
+        guard !safeName.isEmpty else { return }
+        let baseDir = modelsDirectory.standardizedFileURL
+        let target = baseDir.appendingPathComponent(safeName).standardizedFileURL
+        guard target.path.hasPrefix(baseDir.path + "/") else { return }
         try? FileManager.default.removeItem(at: target)
+    }
+
+    private func sanitizedFileName(_ raw: String) -> String {
+        let base = URL(fileURLWithPath: raw).lastPathComponent
+        return base.replacingOccurrences(of: "/", with: "_")
     }
 }

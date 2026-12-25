@@ -3,6 +3,8 @@ name: Build Unsigned iOS IPA
 on:
   push:
     branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
   workflow_dispatch:
 
 jobs:
@@ -18,23 +20,8 @@ jobs:
         with:
           node-version: "20"
 
-      - name: Bundle Three.js + Loaders offline into SilkShade/Web/vendor/
-        run: |
-          mkdir -p /tmp/three-packer
-          cd /tmp/three-packer
-          npm init -y
-          npm install three@0.170.0 esbuild
-          cat << 'EOF' > entry.js
-          import * as THREE from 'three';
-          import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
-          import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
-          window.THREE = THREE;
-          window.OrbitControls = OrbitControls;
-          window.GLTFLoader = GLTFLoader;
-          EOF
-          mkdir -p "$GITHUB_WORKSPACE/SilkShade/Web/vendor"
-          npx esbuild entry.js --bundle --minify --format=iife --outfile="$GITHUB_WORKSPACE/SilkShade/Web/vendor/three-bundle.js"
-          ls -lh "$GITHUB_WORKSPACE/SilkShade/Web/vendor/three-bundle.js"
+      - name: Bundle Three.js + VRM + Draco + RoomEnvironment offline into SilkShade/Web/vendor/
+        run: bash scripts/bundle-vendor.sh
 
       - name: Install XcodeGen
         run: brew install xcodegen

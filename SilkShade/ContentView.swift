@@ -40,6 +40,7 @@ struct ContentView: View {
                     withAnimation(.easeInOut(duration: 0.2)) {
                         isDisguised = false
                     }
+                    coordinator.setDisguised(false)
                 }
                 .transition(.opacity)
                 .zIndex(99)
@@ -51,6 +52,7 @@ struct ContentView: View {
                 withAnimation(.easeInOut(duration: 0.15)) {
                     isDisguised.toggle()
                 }
+                coordinator.setDisguised(isDisguised)
             }
             coordinator.onToast = { msg in showToast(msg) }
         }
